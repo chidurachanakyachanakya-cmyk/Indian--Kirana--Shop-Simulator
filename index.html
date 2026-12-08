@@ -1,0 +1,99 @@
+!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Kirana Shop Simulator</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f5e6c8;
+  margin: 0;
+  padding: 15px;
+}
+header {
+  background: #704214;
+  color: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 10px;
+}
+.card {
+  background: white;
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+  button {
+  background: #287a42;
+  color: white;
+  border: none;
+  padding: 12px;
+  margin: 5px;
+  border-radius: 7px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏪 Indian Kirana Shop</h1>
+<p>Your Shop, Your Business!</p>
+</header>
+
+<div class="card">
+<h2>Shop Dashboard</h2>
+<p>Cash Balance: ₹<span id="cash">5000</span></p>
+<p>Daily Sales: ₹<span id="sales">0</span></p>
+</div>
+
+<div class="card">
+<h2>Shop Products</h2>
+<div id="products"></div>
+</div>
+div class="card">
+<h2>Billing Counter</h2>
+<p id="message">Welcome! Serve your first customer.</p>
+</div>
+
+<script>
+let cash = 5000;
+let sales = 0;
+
+const products = [
+ {name:"Rice (1 kg)", price:60},
+ {name:"Sugar (1 kg)", price:45},
+ {name:"Toor Dal (1 kg)", price:130},
+ {name:"Wheat Flour (1 kg)", price:40},
+ {name:"Cooking Oil (1 L)", price:150},
+ {name:"Tea Powder (250 g)", price:90}
+];
+
+function displayProducts() {
+ const area = document.getElementById("products");
+ area.innerHTML = "";
+
+ products.forEach((product, index) => {
+  const button = document.createElement("button");
+  button.textContent = product.name + " - ₹" + product.price;
+  button.onclick = () => sellProduct(index);
+  area.appendChild(button);
+ });
+  }
+
+function sellProduct(index) {
+ const product = products[index];
+ cash += product.price;
+ sales += product.price;
+
+ document.getElementById("cash").textContent = cash;
+ document.getElementById("sales").textContent = sales;
+ document.getElementById("message").textContent =
+  "Sold " + product.name + " for ₹" + product.price + "!";
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>
